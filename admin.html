@@ -17,7 +17,7 @@
     <div class="container">
       <header class="section__header">
         <h1>Gallery Admin</h1>
-        <p>Approve or reject pending photo uploads.</p>
+        <p>Approve new uploads and take down photos that should not be in the gallery.</p>
       </header>
 
       <form class="poll-form admin-code-form" id="admin-code-form">
@@ -30,7 +30,10 @@
       </form>
 
       <div class="admin-panel is-hidden" id="admin-panel">
+        <h2>Waiting for review</h2>
         <div class="admin-pending" id="admin-pending-list"></div>
+        <h2>In the gallery</h2>
+        <div class="admin-pending" id="admin-shown-list"></div>
       </div>
 
       <p class="admin-back"><a href="host.html">Host dashboard</a> · <a href="gallery.html">← Back to gallery</a></p>

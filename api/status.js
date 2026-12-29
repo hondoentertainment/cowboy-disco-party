@@ -1,9 +1,5 @@
-import { getVoteCloseTime, isModerationEnabled, isVoteClosed } from "./_lib/admin.js";
+import { isModerationEnabled } from "./_lib/admin.js";
 
 export async function GET() {
-  return Response.json({
-    moderationEnabled: isModerationEnabled(),
-    voteClosed: isVoteClosed(),
-    voteCloseTime: getVoteCloseTime(),
-  });
+  return Response.json({ moderationEnabled: isModerationEnabled() });
 }

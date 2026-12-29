@@ -50,7 +50,7 @@ This PR applies the guest-facing fixes (P0). Everything below is the remaining p
 10. Guest pages load ~106 KB of CSS (`styles.css` + `premium.css`). Deduplicate the `.js-motion .reveal` rules in `premium.css` (defined twice).
 11. Drop `js/premium.js` from print-only pages unless a print toolbar depends on it.
 12. `scripts/sync-guest-chrome.py` only syncs footers and is already out of date vs `index.html`. Either teach it the header nav too, or replace copy-pasted chrome with a small include/build step.
-13. Party date/address is hardcoded in 15+ HTML files. `scripts/apply-party-date.py` exists — run it whenever the date moves, or generate those strings from `js/config.js` at build time.
+13. Done: `npm run set-date -- YYYY-MM-DD` moves the date everywhere, and a test checks that nothing is missed.
 
 ### P4 — Assets, scripts, docs
 

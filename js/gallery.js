@@ -40,7 +40,7 @@
   var MULTIPART_BYTES = uploadConfig.MULTIPART_BYTES || 100 * 1024 * 1024;
   var COMPRESS_MAX_DIM = 2048;
   var BLOB_CLIENT_URL =
-    "https://esm.sh/@vercel/blob@0.27.3/client?target=es2020";
+    "/js/vendor/blob-client.js";
 
   var EXT_TO_TYPE = {
     jpg: "image/jpeg",
@@ -268,7 +268,9 @@
     }
     return fetch("/api/photos")
       .then(function (response) {
-        apiAvailable = response.ok;
+        // A 503 means the shared gallery exists but is having trouble. Only a
+        // site with no API at all may fall back to saving on this device.
+        apiAvailable = response.ok || response.status >= 500;
         return apiAvailable;
       })
       .catch(function () {
@@ -282,6 +284,9 @@
       if (hasApi) {
         return fetch("/api/photos")
           .then(function (response) {
+            if (!response.ok) {
+              throw new Error("The gallery is not available right now.");
+            }
             return response.json();
           })
           .then(function (data) {
@@ -369,7 +374,14 @@
   }
 
   function refreshGallery() {
-    return loadPhotos().then(renderGallery);
+    return loadPhotos()
+      .then(renderGallery)
+      .catch(function (error) {
+        // Keep whatever is on screen and say why it is not updating.
+        if (countEl) {
+          countEl.textContent = error.message;
+        }
+      });
   }
 
   var lightboxTrigger = null;

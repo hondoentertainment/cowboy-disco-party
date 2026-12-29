@@ -145,7 +145,7 @@
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4zM8 15l2.5-3 2 2.5L14 12l3 4H8z"/><circle cx="9" cy="9.5" r="1.2"/></svg>' +
         "<span>Gallery</span>" +
       "</a>" +
-      '<a class="guest-dock__item" data-dock="schedule" href="' + (page === "index.html" ? "#schedule" : "index.html#schedule") + '">' +
+      '<a class="guest-dock__item" data-before-party data-dock="schedule" href="' + (page === "index.html" ? "#schedule" : "index.html#schedule") + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>' +
         "<span>Schedule</span>" +
       "</a>" +
@@ -153,7 +153,7 @@
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L3 20.5l1.45-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.25h7M8.5 13.25h4.5"/></svg>' +
         "<span>Ice</span>" +
       "</a>" +
-      '<a class="guest-dock__item" data-dock="location" href="' + mapHref + '">' +
+      '<a class="guest-dock__item" data-before-party data-dock="location" href="' + mapHref + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>' +
         "<span>Map</span>" +
       "</a>";

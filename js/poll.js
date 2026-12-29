@@ -5,6 +5,52 @@
   const status = document.getElementById("poll-status");
   const submitBtn = document.getElementById("poll-submit");
 
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  function renderMonths() {
+    const target = document.getElementById("poll-months");
+    if (!target) {
+      return;
+    }
+    const months = (window.CDP && window.CDP.POLL_MONTHS) || [10, 11];
+    target.innerHTML = "";
+    window.CDP_POLL.upcomingSaturdays(months, new Date()).forEach(function (group) {
+      const fieldset = el("fieldset", "poll-fieldset");
+      fieldset.appendChild(
+        el("legend", "poll-fieldset__legend", group.month + " " + group.year + " — pick all dates that work")
+      );
+      const list = el("div", "poll-dates");
+      group.dates.forEach(function (date) {
+        const label = el("label", "poll-date");
+        const input = el("input");
+        input.type = "checkbox";
+        input.name = "dates";
+        input.value = date.value;
+        const card = el("span", "poll-date__card");
+        card.append(
+          el("span", "poll-date__day", "Sat"),
+          el("span", "poll-date__num", String(date.day)),
+          el("span", "poll-date__month", group.month)
+        );
+        label.append(input, card);
+        list.appendChild(label);
+      });
+      fieldset.appendChild(list);
+      target.appendChild(fieldset);
+    });
+  }
+
+  renderMonths();
+
   if (form && status) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();

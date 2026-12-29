@@ -3631,3 +3631,17 @@ body.is-nav-open {
     order: 2;
   }
 }
+
+/* Invite-only parts of a page, once the night has passed. See js/config.js. */
+.party-over [data-before-party] {
+  display: none !important;
+}
+
+.admin-panel h2 {
+  margin: 2rem 0 1rem;
+}
+
+/* Two shortcuts go away after the party, so the rest share the width. */
+.party-over .guest-dock {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}

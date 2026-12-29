@@ -215,7 +215,9 @@
     }
     return fetch("/api/photos")
       .then(function (response) {
-        apiAvailable = response.ok;
+        // Trouble with the shared gallery is an error to show, not a reason to
+        // quietly save on this phone instead.
+        apiAvailable = response.ok || response.status >= 500;
         return apiAvailable;
       })
       .catch(function () {

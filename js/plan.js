@@ -279,7 +279,7 @@
         return;
       }
 
-      fetch("/api/poll?admin=1&code=" + encodeURIComponent(adminCode))
+      fetch("/api/poll", { headers: { "x-admin-code": adminCode } })
         .then(function (response) {
           return response.json().then(function (data) {
             if (!response.ok) {

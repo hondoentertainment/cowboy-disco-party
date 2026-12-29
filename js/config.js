@@ -20,7 +20,8 @@
     PARTY_DATE_TBD: false,
     PARTY_DATE: "2026-09-19T18:00:00-07:00",
     PARTY_END: "2026-09-19T22:00:00-07:00",
-    VOTE_CLOSE_TIME: "2026-09-19T21:00:00-07:00",
+    // Months offered in the next-party poll. The poll lists their coming Saturdays.
+    POLL_MONTHS: [10, 11],
     VOTE_MAX_NUMBER: 99,
     VOTE_TAG_COUNT: 30,
     // The invite page appends "RSVP: <PARTIFUL_URL>" automatically when set,
@@ -29,4 +30,9 @@
       "You're invited to Cowboy Disco — where Studio 54 meets the Wild West. Saturday, Sep 19, 2026 at 6:00 PM · Cowboy Disco Saloon at Green Lake Village East, 427 NE 72nd St, Seattle. Intercom pin 340397. Party details: https://cowboy-disco-party.vercel.app",
     OG_IMAGE: "https://cowboy-disco-party.vercel.app/assets/og-card.jpg",
   };
+
+  // Hides invite-only parts of a page (data-before-party) once the night has passed.
+  if (!global.CDP.PARTY_DATE_TBD && Date.now() >= new Date(global.CDP.PARTY_END).getTime()) {
+    document.documentElement.classList.add("party-over");
+  }
 })(window);

@@ -8,10 +8,11 @@ Event website for the **Cowboy Disco Party** — **Saturday, September 19, 2026*
 
 ```bash
 npm install
-npx serve .
+npm run dev      # the whole site with working photos, booth and poll, at http://localhost:3000
+npm test
 ```
 
-Visit `http://localhost:3000`. API routes require Vercel or `vercel dev` locally.
+`npm run dev` needs no Vercel account. Storage is in memory and clears when you stop it. The host code is `host`.
 
 Generate or refresh Cowboy Disco PNG/PDF assets (poster, signs, drink list, food labels, menu):
 
@@ -26,7 +27,7 @@ Regenerate the printable QR code after changing `SITE_URL` in `js/config.js`:
 python scripts/generate-qr.py
 ```
 
-Smoke-test production:
+Check the live site after a deploy (this only reads):
 
 ```bash
 python scripts/smoke-test.py
@@ -38,14 +39,23 @@ Run the full pre-party verification (smoke test + printable checklist):
 python scripts/pre-party-check.py
 ```
 
-Apply a different party date across config and HTML:
+## Plan the next party
 
 ```bash
-python scripts/apply-party-date.py 2026-09-19
+npm run set-date -- 2027-09-18
+```
+
+This moves the day on every page, in the countdown, in the calendar file and in the invite text, and prints what is left to do by hand. Then redraw the pictures and PDFs:
+
+```bash
 python scripts/generate-cowboy-disco-assets.py
 python scripts/optimize-assets.py
 python scripts/generate-qr.py
 ```
+
+Until the party ends, the site is an invitation. Afterwards it hides the address, intercom pin, schedule, menu, dress code and directions by itself, and becomes a photo gallery with a poll for the next date. Anything marked `data-before-party` follows that rule. It hides them from the page only: they are still in the page source and in this repository.
+
+The poll offers the coming Saturdays in `POLL_MONTHS` (`js/config.js`), so its dates never go stale.
 
 Host pages: [/invite.html](https://cowboy-disco-party.vercel.app/invite.html) (send invites) · [/mobile-test.html](https://cowboy-disco-party.vercel.app/mobile-test.html) (cellular test) · [/party-night.html](https://cowboy-disco-party.vercel.app/party-night.html) (run-of-show) · [/print-pack.html](https://cowboy-disco-party.vercel.app/print-pack.html) (all prints)
 
@@ -54,7 +64,7 @@ Host pages: [/invite.html](https://cowboy-disco-party.vercel.app/invite.html) (s
 - Hero with party poster, TBD date mode, QR code, and post-party mode
 - **At the Party** hub — photo booth, gallery, and ice breakers
 - Photo booth that posts to the live gallery
-- Photo gallery with optional moderation
+- Photo gallery, where the host can take any photo down, with optional approval before photos show
 - Outfit contest by live applause at 8:30
 - Next-party poll saved to Blob
 - **Host dashboard** — checklist, system status, quick links
@@ -79,8 +89,7 @@ npx vercel deploy --prod --yes
 |----------|---------|
 | `BLOB_READ_WRITE_TOKEN` | Auto-set when Vercel Blob is connected |
 | `GALLERY_ADMIN_CODE` | Host admin code — gallery moderation, poll results, host dashboard |
-| `VOTE_CLOSE_TIME` | Optional ISO datetime for vote cutoff (set when party date is known) |
-| `VOTE_MAX_NUMBER` | Optional max contestant number (default: 99) |
+| `GALLERY_MODERATION` | Optional. `on` holds new photos until a host approves them |
 
 Gallery uploads support photos and videos up to **5 GB** via direct-to-Blob client uploads (multipart for files over 100 MB).
 
@@ -134,8 +143,9 @@ Run `python scripts/pre-party-check.py` for an automated smoke test plus this li
 
 ## Customize
 
-- **Party date TBD mode:** `js/config.js` → `PARTY_DATE_TBD: true` (default until date is set)
-- Party date / countdown: `js/config.js` → set `PARTY_DATE_TBD: false`, then `PARTY_DATE`, `PARTY_END`, `VOTE_CLOSE_TIME`
+- **Party date TBD mode:** `js/config.js` → `PARTY_DATE_TBD: true` shows a "date to come" note in place of the countdown
+- Party day: `npm run set-date -- YYYY-MM-DD`
+- Start and end times: `js/config.js` → `PARTY_DATE`, `PARTY_END`
 - Max contestant number: `js/config.js` → `VOTE_MAX_NUMBER`
 - Default tag count: `js/config.js` → `VOTE_TAG_COUNT`
 - Site URL / QR / Open Graph: `js/config.js` → `SITE_URL`
@@ -147,13 +157,6 @@ Run `python scripts/pre-party-check.py` for an automated smoke test plus this li
 - Analytics: enable **Analytics** and **Speed Insights** in the Vercel dashboard — the script tags are already on the guest pages and stay inert until you switch them on
 - Webfonts are self-hosted in `assets/fonts/` — refresh with `python scripts/fetch-fonts.py`
 
-When the date is set:
+## How it is built
 
-```javascript
-PARTY_DATE_TBD: false,
-PARTY_DATE: "2026-XX-XXT18:00:00-07:00",
-PARTY_END: "2026-XX-XXT22:00:00-07:00",
-VOTE_CLOSE_TIME: "2026-XX-XXT21:00:00-07:00",
-```
-
-Then update schedule table datetimes in `index.html`, footer date lines, meta descriptions, and redeploy.
+Plain HTML, CSS and JavaScript with no build step, plus Vercel functions in `api/` that store JSON and files in Vercel Blob. `api/_lib/store.js` is the only file that talks to Blob; tests and the local server swap it for `scripts/memory-store.mjs`. Large uploads go straight to Blob using `js/vendor/blob-client.js`, which `npm run vendor` rebuilds after the package is updated.
