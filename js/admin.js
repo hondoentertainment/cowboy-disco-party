@@ -26,6 +26,7 @@
   var panel = document.getElementById("admin-panel");
   var status = document.getElementById("admin-status");
   var listEl = document.getElementById("admin-pending-list");
+  var shownEl = document.getElementById("admin-shown-list");
   var adminCode = sessionStorage.getItem("cdp-admin-code") || "";
 
   function setStatus(message, type) {
@@ -36,51 +37,86 @@
     status.className = "form-note" + (type ? " form-note--" + type : "");
   }
 
-  function renderPending(pending) {
-    if (!listEl) {
-      return;
+  // Guests type names and captions, so they only ever go in as text.
+  function photoCard(photo, actions) {
+    var isVideo =
+      photo.mediaType === "video" ||
+      (photo.contentType && photo.contentType.indexOf("video/") === 0);
+    var card = document.createElement("article");
+    card.className = "admin-card";
+
+    var media = document.createElement(isVideo ? "video" : "img");
+    media.src = photo.url;
+    if (isVideo) {
+      media.controls = true;
+      media.muted = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+    } else {
+      media.alt = "Upload by " + photo.name;
+      media.loading = "lazy";
     }
 
-    listEl.innerHTML = "";
-
-    if (!pending.length) {
-      listEl.innerHTML = '<p class="admin-empty">No photos waiting for review.</p>';
-      return;
+    var body = document.createElement("div");
+    body.className = "admin-card__body";
+    var title = document.createElement("h3");
+    title.textContent = (isVideo ? "Video · " : "") + photo.name;
+    body.appendChild(title);
+    if (photo.caption) {
+      var caption = document.createElement("p");
+      caption.textContent = photo.caption;
+      body.appendChild(caption);
     }
 
-    pending.forEach(function (photo) {
-      var card = document.createElement("article");
-      card.className = "admin-card";
-      var isVideo =
-        photo.mediaType === "video" ||
-        (photo.contentType && photo.contentType.indexOf("video/") === 0);
-      var media = isVideo
-        ? '<video src="' +
-          photo.url +
-          '" controls muted playsinline preload="metadata"></video>'
-        : '<img src="' +
-          photo.url +
-          '" alt="Pending upload by ' +
-          photo.name +
-          '">';
-      card.innerHTML =
-        media +
-        '<div class="admin-card__body">' +
-        "<h3>" +
-        (isVideo ? "Video · " : "") +
-        photo.name +
-        "</h3>" +
-        (photo.caption ? "<p>" + photo.caption + "</p>" : "") +
-        '<div class="admin-card__actions">' +
-        '<button type="button" class="btn btn--primary" data-action="approve" data-id="' +
-        photo.id +
-        '">Approve</button>' +
-        '<button type="button" class="btn btn--secondary" data-action="reject" data-id="' +
-        photo.id +
-        '">Reject</button>' +
-        "</div></div>";
-      listEl.appendChild(card);
+    var row = document.createElement("div");
+    row.className = "admin-card__actions";
+    actions.forEach(function (action) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn--" + (action.name === "approve" ? "primary" : "secondary");
+      button.dataset.action = action.name;
+      button.dataset.id = photo.id;
+      button.textContent = action.label;
+      row.appendChild(button);
     });
+    body.appendChild(row);
+    card.append(media, body);
+    return card;
+  }
+
+  function renderList(target, photos, actions, emptyText) {
+    if (!target) {
+      return;
+    }
+    target.innerHTML = "";
+    if (!photos.length) {
+      var empty = document.createElement("p");
+      empty.className = "admin-empty";
+      empty.textContent = emptyText;
+      target.appendChild(empty);
+      return;
+    }
+    photos.forEach(function (photo) {
+      target.appendChild(photoCard(photo, actions));
+    });
+  }
+
+  function renderPhotos(data) {
+    renderList(
+      listEl,
+      data.pending || [],
+      [
+        { name: "approve", label: "Approve" },
+        { name: "reject", label: "Reject" },
+      ],
+      "No photos waiting for review."
+    );
+    renderList(
+      shownEl,
+      data.shown || [],
+      [{ name: "reject", label: "Take down" }],
+      "No photos in the gallery yet."
+    );
   }
 
   function loadPending() {
@@ -88,23 +124,26 @@
       return;
     }
 
-    return fetch("/api/gallery-admin?code=" + encodeURIComponent(adminCode))
+    return fetch("/api/gallery-admin", { headers: { "x-admin-code": adminCode } })
       .then(function (response) {
         return response.json().then(function (data) {
           if (!response.ok) {
-            throw new Error(data.error || "Could not load pending photos.");
+            throw new Error(data.error || "Could not load the photos.");
           }
-          return data.pending || [];
+          return data;
         });
       })
-      .then(renderPending)
+      .then(function (data) {
+        renderPhotos(data);
+        setStatus("");
+      })
       .catch(function (error) {
         setStatus(error.message, "error");
       });
   }
 
   function reviewPhoto(id, action) {
-    return fetch("/api/gallery-admin?code=" + encodeURIComponent(adminCode), {
+    return fetch("/api/gallery-admin", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-admin-code": adminCode },
       body: JSON.stringify({ id: id, action: action }),
@@ -139,15 +178,13 @@
       if (panel) {
         panel.classList.remove("is-hidden");
       }
-      setStatus("Loading pending photos…");
-      loadPending().then(function () {
-        setStatus("", "");
-      });
+      setStatus("Loading photos…");
+      loadPending();
     });
   }
 
-  if (listEl) {
-    listEl.addEventListener("click", function (event) {
+  if (panel) {
+    panel.addEventListener("click", function (event) {
       var button = event.target.closest("button[data-action]");
       if (!button) {
         return;
@@ -158,9 +195,12 @@
       button.disabled = true;
 
       reviewPhoto(id, action)
+        .then(loadPending)
         .then(function () {
-          setStatus(action === "approve" ? "Photo approved." : "Photo rejected.", "success");
-          return loadPending();
+          setStatus(
+            action === "approve" ? "Photo approved." : "Photo taken out of the gallery.",
+            "success"
+          );
         })
         .catch(function (error) {
           setStatus(error.message, "error");

@@ -4,8 +4,6 @@
   var STORAGE_KEY = "cdp-host-checklist";
 
   var systemStatus = document.getElementById("host-system-status");
-  var voteStatus = document.getElementById("host-vote-status");
-  var voteLeaderboard = document.getElementById("host-vote-leaderboard");
   var checklist = document.getElementById("host-checklist");
   var shareMessage = document.getElementById("host-share-message");
   var copyInviteBtn = document.getElementById("host-copy-invite");
@@ -20,13 +18,6 @@
     "Open Ice Breakers full-screen at 7:15",
     "Review party-night run-of-show (/party-night.html)",
   ];
-
-  function formatContestant(item) {
-    if (item.number != null) {
-      return "#" + item.number;
-    }
-    return item.nominee || "Unknown";
-  }
 
   function loadChecks() {
     try {
@@ -73,28 +64,6 @@
     });
   }
 
-  function renderLeaderboard(results) {
-    if (!voteLeaderboard) {
-      return;
-    }
-
-    var top = (results || []).slice(0, 3);
-    if (!top.length) {
-      voteLeaderboard.classList.add("is-hidden");
-      voteLeaderboard.innerHTML = "";
-      return;
-    }
-
-    voteLeaderboard.innerHTML = "";
-    top.forEach(function (item, index) {
-      var row = document.createElement("li");
-      row.textContent =
-        (index + 1) + ". " + formatContestant(item) + " — " + item.count + (item.count === 1 ? " vote" : " votes");
-      voteLeaderboard.appendChild(row);
-    });
-    voteLeaderboard.classList.remove("is-hidden");
-  }
-
   function loadSystemStatus() {
     if (!systemStatus) {
       return;
@@ -105,57 +74,12 @@
         return response.json();
       })
       .then(function (data) {
-        var parts = [];
-        parts.push("Gallery uploads publish instantly.");
-        systemStatus.textContent = parts.join(" ");
+        systemStatus.textContent = data.moderationEnabled
+          ? "New photos wait in Gallery Admin until you approve them."
+          : "Gallery uploads show at once. Take one down in Gallery Admin.";
       })
       .catch(function () {
         systemStatus.textContent = "Could not load system status.";
-      });
-  }
-
-  function loadVoteStatus() {
-    if (!voteStatus) {
-      return;
-    }
-
-    fetch("/api/vote")
-      .then(function (response) {
-        return response.json();
-      })
-      .then(function (data) {
-        if (data.closed && data.winner) {
-          voteStatus.innerHTML =
-            "<strong>Voting closed.</strong> Winner: <strong>" +
-            formatContestant(data.winner) +
-            "</strong> (" +
-            data.winner.count +
-            (data.winner.count === 1 ? " vote" : " votes") +
-            ")";
-          renderLeaderboard(data.results);
-          return;
-        }
-
-        if (data.closed) {
-          voteStatus.textContent = "Voting is closed. No votes were cast.";
-          renderLeaderboard([]);
-          return;
-        }
-
-        voteStatus.textContent =
-          "Voting open — " +
-          (data.totalVotes === 1 ? "1 vote" : data.totalVotes + " votes") +
-          " so far. Closes " +
-          new Date(data.closesAt).toLocaleString("en-US", {
-            weekday: "short",
-            hour: "numeric",
-            minute: "2-digit",
-          }) +
-          ".";
-        renderLeaderboard(data.results);
-      })
-      .catch(function () {
-        voteStatus.textContent = "Vote status unavailable.";
       });
   }
 
@@ -183,7 +107,5 @@
 
   renderChecklist();
   loadSystemStatus();
-  loadVoteStatus();
-  setInterval(loadVoteStatus, 30000);
   setInterval(loadSystemStatus, 60000);
 })();

@@ -1,11 +1,10 @@
-import { put } from "@vercel/blob";
 import { handleUpload } from "@vercel/blob/client";
-import { isModerationEnabled } from "./_lib/admin.js";
+import { saveGalleryEntry } from "./_lib/gallery.js";
+import { newId, saveFile } from "./_lib/store.js";
 import {
   ALLOWED_CONTENT_TYPES,
   MAX_UPLOAD_BYTES,
   isAllowedContentType,
-  mediaTypeFor,
 } from "./_lib/upload-config.js";
 
 /** Vercel serverless request body limit (~4.5 MB). Stay under for direct uploads. */
@@ -53,41 +52,9 @@ function safeExt(file, contentType) {
   return "bin";
 }
 
-async function saveGalleryEntry({ id, url, name, caption, contentType }) {
-  const moderated = isModerationEnabled();
-  const mediaType = mediaTypeFor(contentType);
-  const metadata = {
-    id,
-    url,
-    name,
-    caption,
-    contentType,
-    mediaType,
-    uploadedAt: new Date().toISOString(),
-    status: moderated ? "pending" : "approved",
-  };
-
-  await put(`gallery/${id}.json`, JSON.stringify(metadata), {
-    access: "public",
-    contentType: "application/json",
-  });
-
-  return {
-    ...metadata,
-    pending: moderated,
-    message: moderated
-      ? "Upload submitted for review — it will appear once approved."
-      : mediaType === "video"
-        ? "Video added to the gallery!"
-        : "Photo added to the gallery!",
-  };
-}
-
 async function handleMultipartUpload(request) {
   const formData = await request.formData();
   const file = formData.get("file");
-  const name = String(formData.get("name") || "").trim() || "Anonymous";
-  const caption = String(formData.get("caption") || "").trim();
 
   if (!file || typeof file === "string") {
     return Response.json(
@@ -115,18 +82,15 @@ async function handleMultipartUpload(request) {
     );
   }
 
-  const id = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  const id = newId();
   const ext = safeExt(file, contentType);
-  const blob = await put(`gallery/${id}.${ext}`, file, {
-    access: "public",
-    contentType,
-  });
+  const blob = await saveFile(`gallery/${id}.${ext}`, file, contentType);
 
   const result = await saveGalleryEntry({
     id,
     url: blob.url,
-    name,
-    caption,
+    name: formData.get("name"),
+    caption: formData.get("caption"),
     contentType,
   });
 

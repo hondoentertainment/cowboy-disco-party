@@ -1,4 +1,4 @@
-const CACHE = "cdp-v62";
+const CACHE = "cdp-v63";
 const ASSETS = [
   "/",
   "/index.html",
@@ -36,7 +36,9 @@ const ASSETS = [
   "/js/config.js",
   "/js/main.js",
   "/js/qr.js",
-  "/js/vote.js",
+  "/js/poll-dates.js",
+  "/js/upload-config.js",
+  "/js/vendor/blob-client.js",
   "/js/ice-breaker.js",
   "/assets/poster.webp",
   "/assets/poster-hero.jpg",
@@ -126,21 +128,43 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  // Pictures and fonts come from the cache. Pages and code come from the network
+  // first, so a new date shows at once, with the cache for when there is no signal.
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      return (
-        cached ||
-        fetch(event.request).then(function (response) {
-          if (!response || response.status !== 200 || response.type !== "basic") {
-            return response;
-          }
-          const copy = response.clone();
-          caches.open(CACHE).then(function (cache) {
-            cache.put(event.request, copy);
-          });
-          return response;
-        })
-      );
-    })
+    url.pathname.startsWith("/assets/") ? cacheFirst(event.request) : networkFirst(event.request)
   );
 });
+
+function save(request, response) {
+  if (response.ok) {
+    const copy = response.clone();
+    caches.open(CACHE).then(function (cache) {
+      cache.put(request, copy);
+    });
+  }
+  return response;
+}
+
+function fromNetwork(request) {
+  return fetch(request).then(function (response) {
+    return save(request, response);
+  });
+}
+
+function cacheFirst(request) {
+  return caches.match(request).then(function (cached) {
+    return cached || fromNetwork(request);
+  });
+}
+
+function networkFirst(request) {
+  return fromNetwork(request).catch(function () {
+    return caches.match(request, { ignoreSearch: true }).then(function (cached) {
+      return cached || Response.error();
+    });
+  });
+}

@@ -19,6 +19,22 @@
     status.className = "form-note" + (type ? " form-note--" + type : "");
   }
 
+  // Guests type these values, so they only ever go in as text.
+  function textEl(tag, text, className) {
+    var el = document.createElement(tag);
+    el.textContent = text;
+    if (className) {
+      el.className = className;
+    }
+    return el;
+  }
+
+  function labelled(label, text) {
+    var el = document.createElement("p");
+    el.append(textEl("strong", label), " " + text);
+    return el;
+  }
+
   function renderResults(data) {
     if (summaryEl) {
       summaryEl.textContent =
@@ -37,15 +53,11 @@
         ranked.forEach(function (item, index) {
           var row = document.createElement("li");
           row.className = "poll-results-date";
-          row.innerHTML =
-            '<span class="poll-results-date__rank">' +
-            (index + 1) +
-            '</span><span class="poll-results-date__label">' +
-            item.date +
-            '</span><span class="poll-results-date__count">' +
-            item.count +
-            (item.count === 1 ? " vote" : " votes") +
-            "</span>";
+          row.append(
+            textEl("span", String(index + 1), "poll-results-date__rank"),
+            textEl("span", item.date, "poll-results-date__label"),
+            textEl("span", item.count + (item.count === 1 ? " vote" : " votes"), "poll-results-date__count")
+          );
           datesEl.appendChild(row);
         });
       }
@@ -63,18 +75,14 @@
       entries.forEach(function (entry) {
         var card = document.createElement("article");
         card.className = "poll-results-entry";
-        var dates = entry.dates.join(", ");
-        card.innerHTML =
-          "<h3>" +
-          entry.name +
-          "</h3>" +
-          (entry.email ? "<p class=\"poll-results-entry__email\">" + entry.email + "</p>" : "") +
-          "<p><strong>Dates:</strong> " +
-          dates +
-          "</p>" +
-          (entry.feedback
-            ? "<p><strong>Feedback:</strong> " + entry.feedback + "</p>"
-            : "<p><em>No written feedback.</em></p>");
+        card.appendChild(textEl("h3", entry.name));
+        if (entry.email) {
+          card.appendChild(textEl("p", entry.email, "poll-results-entry__email"));
+        }
+        card.appendChild(labelled("Dates:", (entry.dates || []).join(", ")));
+        card.appendChild(
+          entry.feedback ? labelled("Feedback:", entry.feedback) : textEl("p", "No written feedback.")
+        );
         entriesEl.appendChild(card);
       });
     }
@@ -85,7 +93,7 @@
       return;
     }
 
-    return fetch("/api/poll?admin=1&code=" + encodeURIComponent(adminCode), {
+    return fetch("/api/poll", {
       headers: { "x-admin-code": adminCode },
     })
       .then(function (response) {
@@ -96,7 +104,10 @@
           return data;
         });
       })
-      .then(renderResults)
+      .then(function (data) {
+        renderResults(data);
+        setStatus("");
+      })
       .catch(function (error) {
         setStatus(error.message, "error");
       });
@@ -124,9 +135,7 @@
         panel.classList.remove("is-hidden");
       }
       setStatus("Loading results…");
-      loadResults().then(function () {
-        setStatus("", "");
-      });
+      loadResults();
     });
   }
 })();

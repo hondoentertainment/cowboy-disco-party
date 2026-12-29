@@ -8,31 +8,18 @@ See `README.md` for the product overview, page list, and standard commands.
 
 ### What runs, and what needs secrets
 
-- **Static site (primary dev workflow, no secrets):** serve the repo root and open
-  `http://localhost:3000`. Use `npx --yes serve .` — the `--yes` avoids the interactive
-  "Ok to proceed?" prompt `npx` shows the first time it fetches `serve` (which is not a
-  project dependency). `python3 -m http.server 3000` also works. `serve` 301-redirects
-  `/foo.html` to the clean URL `/foo`; browsers follow it, so pages work either way.
-- **API routes (`/api/*`) need `vercel dev`, which is blocked without secrets.** `vercel dev`
-  requires interactive Vercel authentication (device login) to start, and the functions call
-  Vercel Blob, which needs a `BLOB_READ_WRITE_TOKEN` from a linked Vercel Blob store. Without
-  a Vercel login + Blob token you cannot exercise vote/poll/gallery submission locally. The
-  plain static server does not run `/api/*` (returns 404), which is expected.
-- Some API GETs degrade gracefully: `GET /api/vote` and `GET /api/poll` catch Blob errors and
-  return empty results, but all writes (`POST /api/vote`, `POST /api/poll`, gallery upload)
-  require a working Blob token.
-- `POST /api/vote` returns 403 once past `VOTE_CLOSE_TIME` (env var; defaults to
-  `2026-09-19T21:00:00-07:00` in `api/_lib/admin.js`). Host/admin pages
-  (`admin.html`, `poll-results.html`, `plan.html`) require `GALLERY_ADMIN_CODE` to be set.
+- **Everything runs without secrets:** `npm run dev` serves the pages and `/api/*` at
+  `http://localhost:3000` with in-memory storage. The host code is `host`, which opens
+  `admin.html`, `poll-results.html` and `plan.html`.
+- Large uploads (over 4 MB) go straight from the browser to Vercel Blob, so those need a
+  real `BLOB_READ_WRITE_TOKEN` and cannot be tried locally.
+- When storage fails, the API answers 503. It never answers with empty results.
 
-### Lint / test / build
+### Test
 
-- There is **no linter, no automated test suite, and no build step** — it is a zero-config
-  Vercel static site (no `vercel.json`). Do not look for `npm run build`/`test`.
-- Closest verification tool: `SITE_URL=http://localhost:3000 python3 scripts/smoke-test.py`
-  (Python stdlib only). Against the static server all 35 pages/assets return 200; the 4
-  `/api/*` checks fail because functions need `vercel dev` + Blob (expected). Without
-  `SITE_URL` it targets the production URL.
+- `npm test` runs the API and site checks (Node's own test runner, no browser). CI runs the
+  same. There is no linter and no build step, and there is no `vercel.json`.
+- `scripts/smoke-test.py` reads the live site. Set `SITE_URL` to point it elsewhere.
 
 ### Optional Python asset toolchain
 

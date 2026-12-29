@@ -69,6 +69,7 @@
       }
     })();
   </script>
+  <script src="js/config.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,9 +89,9 @@
         <span></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
-        <li><a href="#when">When &amp; Where</a></li>
-        <li><a href="#dress-code">Dress Code</a></li>
-        <li><a href="#schedule">Schedule</a></li>
+        <li data-before-party><a href="#when">When &amp; Where</a></li>
+        <li data-before-party><a href="#dress-code">Dress Code</a></li>
+        <li data-before-party><a href="#schedule">Schedule</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -128,7 +129,7 @@
           <h1 class="hero__headline">Cowboy Disco</h1>
           <p class="hero__subhead">Where Studio 54 meets the Wild West.</p>
           <p class="hero__meta">Saturday, September 19, 2026 · Doors 6:00 PM</p>
-          <div class="hero-tonight" aria-label="Tonight at a glance">
+          <div class="hero-tonight" data-before-party aria-label="Tonight at a glance">
             <p class="hero-tonight__where">
               <strong>Green Lake Village East</strong> · 427 NE 72nd St, Seattle<br>
               Intercom <strong>340397</strong>
@@ -175,7 +176,7 @@
             </div>
           </div>
 
-          <div class="hero__actions">
+          <div class="hero__actions" data-before-party>
             <a class="btn btn--rsvp is-hidden" data-partiful href="#" target="_blank" rel="noopener noreferrer">RSVP on Partiful</a>
             <a class="btn btn--ghost" href="/assets/cowboy-disco-party.ics" download="cowboy-disco-party.ics">Add to Calendar</a>
             <a
@@ -189,7 +190,7 @@
         </div>
       </div>
     </section>
-    <section class="section section--details section--ivory reveal" id="when">
+    <section class="section section--details section--ivory reveal" id="when" data-before-party>
       <div class="container">
         <header class="section__header">
           <p class="section__eyebrow">The Essentials</p>
@@ -291,7 +292,7 @@
         </div>
       </div>
     </section>
-    <section class="section section--dress reveal" id="dress-code">
+    <section class="section section--dress reveal" id="dress-code" data-before-party>
       <div class="container dress-layout">
         <div class="dress-copy">
           <header class="section__header section__header--left">
@@ -331,7 +332,7 @@
       </div>
     </section>
 
-    <section class="section section--schedule reveal" id="schedule">
+    <section class="section section--schedule reveal" id="schedule" data-before-party>
       <div class="container">
         <header class="section__header">
           <p class="section__eyebrow">Run of Show</p>
@@ -384,7 +385,7 @@
         </div>
       </div>
     </section>
-    <section class="section section--menu reveal" id="menu">
+    <section class="section section--menu reveal" id="menu" data-before-party>
       <div class="container">
         <header class="section__header">
           <p class="section__eyebrow">The Saloon Bar</p>
@@ -515,7 +516,7 @@
             <h3>Ice Breakers</h3>
             <p>Conversation starters for a boots-and-bling crowd. Shuffle the deck anytime.</p>
           </a>
-          <a class="party-night-card" href="#schedule">
+          <a class="party-night-card" data-before-party href="#schedule">
             <span class="party-night-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3.5 7.5 7.75 11 12 5l4.25 6 4.25-3.5-1.5 10.5a1.5 1.5 0 0 1-1.49 1.3H6.49A1.5 1.5 0 0 1 5 18z"/></svg>
             </span>
@@ -612,7 +613,7 @@
         </div>
       </div>
     </section>
-    <section class="section section--location reveal" id="location">
+    <section class="section section--location reveal" id="location" data-before-party>
       <div class="container">
         <header class="section__header">
           <h2>Location</h2>
@@ -657,10 +658,10 @@
       <div class="container">
         <header class="section__header">
           <h2>FAQ</h2>
-          <p>Quick answers before you hit the dance floor.</p>
+          <p>Quick answers about this party and the next one.</p>
         </header>
         <div class="faq-list reveal-stagger">
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">What time should I arrive?</summary>
             <div class="faq-item__answer">
               <p>
@@ -669,7 +670,7 @@
               </p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">Where do I go?</summary>
             <div class="faq-item__answer">
               <p>
@@ -680,7 +681,7 @@
               </p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">What should I wear?</summary>
             <div class="faq-item__answer">
               <p>
@@ -699,13 +700,13 @@
               </p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">What's the intercom pin?</summary>
             <div class="faq-item__answer">
               <p>Enter <strong>340397</strong> on the intercom at Green Lake Village East.</p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">Is there parking?</summary>
             <div class="faq-item__answer">
               <p>
@@ -713,13 +714,13 @@
               </p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">Where are the bathrooms?</summary>
             <div class="faq-item__answer">
               <p>Just ask a host — they'll point you to the nearest one.</p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">How does the outfit contest work?</summary>
             <div class="faq-item__answer">
               <p>
@@ -728,7 +729,7 @@
               </p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">Are there prizes for best outfit?</summary>
             <div class="faq-item__answer">
               <p>Yes — <strong>1st</strong>, <strong>2nd</strong>, and <strong>3rd</strong> place prizes for best outfit, judged by live applause at 8:30, right before happy birthdays. Bring your A-game fringe and sequins.</p>
@@ -740,7 +741,7 @@
               <p>They might! Kyle and Jeremy can help plan your next party — <strong>if you ask them nice</strong>.</p>
             </div>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" data-before-party>
             <summary class="faq-item__question">What about food allergies?</summary>
             <div class="faq-item__answer">
               <p>
@@ -771,13 +772,13 @@
         <p class="footer-premium__tagline">Where Studio 54 meets the Wild West.</p>
       </div>
       <nav class="footer-premium__nav" aria-label="Footer">
-        <a href="#when">When &amp; Where</a>
-        <a href="#dress-code">Dress Code</a>
+        <a data-before-party href="#when">When &amp; Where</a>
+        <a data-before-party href="#dress-code">Dress Code</a>
         <a href="gallery.html">Gallery</a>
-        <a href="#schedule">Schedule</a>
+        <a data-before-party href="#schedule">Schedule</a>
         <a href="ice-breaker.html">Ice Breakers</a>
         <a href="#faq">FAQ</a>
-        <a href="#location" data-partiful-nav>RSVP</a>
+        <a data-before-party href="#location" data-partiful-nav>RSVP</a>
         <a href="poll.html">Next Party</a>
       </nav>
       <div class="footer-premium__credits">
@@ -790,7 +791,6 @@
   </footer>
 
   <script src="js/nav.js"></script>
-  <script src="js/config.js"></script>
   <script src="js/qr.js"></script>
   <script src="js/main.js"></script>
   <script src="js/premium.js"></script>
