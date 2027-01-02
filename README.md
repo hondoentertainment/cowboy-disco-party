@@ -39,6 +39,10 @@ Run the full pre-party verification (smoke test + printable checklist):
 python scripts/pre-party-check.py
 ```
 
+## Photo hunt and TV wall
+
+`hunt.html` gives guests twelve things to find. Each one opens the booth, and the photo lands on the board, in the gallery and on `wall.html`, the page for the TV. Change the prompts in `js/hunt-list.js`.
+
 ## Plan the next party
 
 ```bash

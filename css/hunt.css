@@ -1,0 +1,245 @@
+/* Photo hunt page */
+
+.hunt-status {
+  max-width: 28rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.hunt-status p {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.hunt-status progress {
+  width: 100%;
+  height: 0.6rem;
+  accent-color: #c7a76a;
+}
+
+.hunt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hunt-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px dashed rgba(199, 167, 106, 0.6);
+}
+
+.hunt-card--found {
+  border-style: solid;
+}
+
+.hunt-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hunt-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.hunt-card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.hunt-card p {
+  margin: 0;
+}
+
+.hunt-card .btn {
+  margin-top: auto;
+}
+
+.hunt-leaders {
+  margin: 2.5rem auto 0;
+  max-width: 28rem;
+}
+
+.hunt-leaders.is-hidden {
+  display: none;
+}
+
+.booth-hunt {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c7a76a;
+}
+
+.booth-hunt strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.booth-hunt.is-hidden {
+  display: none;
+}
+
+/* TV wall */
+
+.wall-page {
+  margin: 0;
+  background: #0d0d0d;
+  color: #f7f3ed;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  height: 100vh;
+}
+
+.wall .is-hidden {
+  display: none;
+}
+
+.wall__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  background: #000;
+}
+
+.wall__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wall__stage.is-found {
+  box-shadow: inset 0 0 0 0.6vw #c7a76a;
+}
+
+.wall__found {
+  position: absolute;
+  z-index: 1;
+  top: 2vw;
+  left: 2vw;
+  margin: 0;
+  padding: 0.6vw 1.6vw;
+  background: #c7a76a;
+  color: #0d0d0d;
+  font-size: 2.4vw;
+  font-weight: 700;
+}
+
+.wall__empty {
+  font-size: 2vw;
+}
+
+.wall__caption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 1.2vw 2vw;
+  background: rgba(13, 13, 13, 0.82);
+  font-size: 1.9vw;
+}
+
+.wall__caption:empty {
+  display: none;
+}
+
+.wall__hunt {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vw;
+  min-height: 0;
+  padding: 2vw;
+}
+
+.wall__hunt header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.wall__hunt h1 {
+  margin: 0;
+  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: 3.4vw;
+  line-height: 1;
+  color: #f7f3ed;
+}
+
+.wall__hunt header p {
+  margin: 0;
+  font-size: 1.6vw;
+  color: #c7a76a;
+}
+
+.wall__board {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 0.6vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wall__board li {
+  display: grid;
+  place-items: center;
+  padding: 0.4vw;
+  overflow: hidden;
+  border: 1px solid rgba(199, 167, 106, 0.5);
+  text-align: center;
+  font-size: 1.15vw;
+  line-height: 1.2;
+}
+
+.wall__board li:has(img) {
+  padding: 0;
+}
+
+.wall__board img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wall__scan {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+}
+
+.wall__scan img {
+  width: 9vw;
+  height: 9vw;
+}
+
+.wall__scan p {
+  margin: 0;
+  font-size: 1.5vw;
+}
+
+.wall__scan strong,
+.wall__scan span {
+  display: block;
+}
+
+.wall__scan strong {
+  font-size: 2vw;
+}

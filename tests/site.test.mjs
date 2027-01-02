@@ -81,9 +81,27 @@ test("the poll only ever offers Saturdays that are still to come", () => {
 });
 
 test("nothing guests type is put into a page as HTML", () => {
-  for (const file of ["js/admin.js", "js/poll-results.js", "js/gallery.js", "js/booth.js"]) {
+  for (const file of ["js/admin.js", "js/poll-results.js", "js/gallery.js", "js/booth.js", "js/hunt.js", "js/wall.js"]) {
     for (const [, value] of read(file).matchAll(/innerHTML\s*=\s*([^;]*);/g)) {
       assert.match(value, /^(""|'[^']*'|"[^"]*")$/, `${file}: innerHTML = ${value}`);
     }
   }
+});
+
+test("the hunt board shows the newest photo, and counts each prompt once per guest", () => {
+  const { found, leaders, PROMPTS } = browser("js/hunt-list.js").window.CDP_HUNT;
+  const photos = [
+    { id: 4, hunt: "fringe", name: "Dana" },
+    { id: 3, hunt: "fringe", name: "dana " },
+    { id: 2, hunt: "boots", name: "Dana" },
+    { id: 1, hunt: "fringe", name: "Lee" },
+    { id: 0, hunt: "buckle", name: "Guest" },
+    { id: 9, hunt: "gone", name: "Lee" },
+    { id: 8, name: "Lee" },
+  ];
+  assert.equal(found(photos).fringe.id, 4);
+  assert.deepEqual(Object.keys(found(photos)).sort(), ["boots", "buckle", "fringe"]);
+  assert.equal(JSON.stringify(leaders(photos)), '[{"name":"Dana","count":2},{"name":"Lee","count":1}]');
+  assert.equal(new Set(PROMPTS.map((prompt) => prompt.id)).size, PROMPTS.length);
+  for (const { id } of PROMPTS) assert.match(id, /^[a-z-]{1,30}$/, "the API drops any other id");
 });

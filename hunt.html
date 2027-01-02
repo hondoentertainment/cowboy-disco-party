@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Twelve things to find and photograph at the Cowboy Disco Party.">
+  <meta name="theme-color" content="#0D0D0D">
+  <title>Photo Hunt | Cowboy Disco Party</title>
+  <link rel="canonical" href="https://cowboy-disco-party.vercel.app/hunt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photo Hunt | Cowboy Disco Party">
+  <meta property="og:description" content="Twelve things to find and photograph. The board fills in as the room finds them.">
+  <meta property="og:url" content="https://cowboy-disco-party.vercel.app/hunt.html">
+  <meta property="og:image" content="https://cowboy-disco-party.vercel.app/assets/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/premium.css">
+  <link rel="stylesheet" href="css/hunt.css">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/app-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cowboy Disco">
+  <script src="js/config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brand-stripe" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__brand brand-lockup" href="index.html">
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">Cowboy Disco Party</span>
+          <span class="brand-lockup__sub">Sep 19, 2026</span>
+        </span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li data-before-party><a href="index.html#when">When &amp; Where</a></li>
+        <li data-before-party><a href="index.html#dress-code">Dress Code</a></li>
+        <li data-before-party><a href="index.html#schedule">Schedule</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section--tab-hero">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="tab-hero__title">Photo Hunt</h1>
+          <p class="tab-hero__lead">
+            Twelve things to find tonight. Snap one and it goes on the board, in the gallery and up on the TV.
+          </p>
+        </header>
+      </div>
+    </section>
+
+    <section class="section section--embed">
+      <div class="container">
+        <div class="hunt-status" role="status">
+          <p id="hunt-progress">Loading the board…</p>
+          <progress id="hunt-bar" max="12" value="0" aria-labelledby="hunt-progress"></progress>
+        </div>
+        <ul class="hunt-grid" id="hunt-grid"></ul>
+        <section class="hunt-leaders is-hidden" id="hunt-leaders">
+          <h2>Most found</h2>
+          <ol id="hunt-leaders-list"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--premium">
+    <div class="container site-footer__inner">
+      <div class="footer-premium__brand">
+        <span class="footer-premium__name">Cowboy Disco</span>
+        <p class="footer-premium__tagline">Where Studio 54 meets the Wild West.</p>
+      </div>
+      <nav class="footer-premium__nav" aria-label="Footer">
+        <a data-before-party href="index.html#when">When &amp; Where</a>
+        <a data-before-party href="index.html#dress-code">Dress Code</a>
+        <a href="gallery.html">Gallery</a>
+        <a data-before-party href="index.html#schedule">Schedule</a>
+        <a href="ice-breaker.html">Ice Breakers</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="poll.html">Next Party</a>
+      </nav>
+      <div class="footer-premium__credits">
+        <span>Sep 19, 2026 · 6:00 PM · Cowboy Disco Saloon</span>
+        <span>© Cowboy Disco Party</span>
+        <span class="footer-premium__photo-credit">Editorial photography via <a href="https://unsplash.com" rel="noopener noreferrer">Unsplash</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/hunt-list.js"></script>
+  <script src="js/hunt.js"></script>
+  <script src="js/premium.js"></script>
+  <script src="js/pwa.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

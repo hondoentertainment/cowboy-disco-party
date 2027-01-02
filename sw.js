@@ -1,4 +1,4 @@
-const CACHE = "cdp-v63";
+const CACHE = "cdp-v64";
 const ASSETS = [
   "/",
   "/index.html",
@@ -58,6 +58,13 @@ const ASSETS = [
   "/js/gallery.js",
   "/booth.html",
   "/js/booth.js",
+  "/hunt.html",
+  "/js/hunt-list.js",
+  "/js/hunt.js",
+  "/css/hunt.css",
+  "/wall.html",
+  "/js/wall.js",
+  "/assets/qr-hunt.svg",
   "/vote.html",
   "/host.html",
   "/plan.html",

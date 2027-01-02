@@ -25,13 +25,19 @@ export function visiblePhotos(photos, moderated = isModerationEnabled()) {
     .sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
 }
 
-export async function saveGalleryEntry({ id, url, name, caption, contentType }) {
+/** The photo hunt prompt a photo answers. The pages know the list; here it only has to be a plain id. */
+function huntId(value) {
+  return typeof value === "string" && /^[a-z-]{1,30}$/.test(value) ? value : null;
+}
+
+export async function saveGalleryEntry({ id, url, name, caption, contentType, hunt }) {
   const pending = isModerationEnabled();
   const photo = {
     id,
     url,
     name: cleanText(name, 80) || "Anonymous",
     caption: cleanText(caption, 200),
+    hunt: huntId(hunt),
     contentType,
     mediaType: mediaTypeFor(contentType),
     uploadedAt: new Date().toISOString(),
