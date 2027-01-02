@@ -17,9 +17,15 @@
   var retakeBtn = document.getElementById("booth-retake");
   var postBtn = document.getElementById("booth-post");
 
+  // Opened from the photo hunt: show what to find, and face the camera outward.
+  var hunt = window.CDP_HUNT && window.CDP_HUNT.prompt(new URLSearchParams(window.location.search).get("hunt"));
+  var NAME_KEY = "cdp-booth-name";
+  var caption = hunt ? hunt.text : "Photo booth";
   var stream = null;
-  var facing = "user";
+  var facing = hunt ? "environment" : "user";
   var blob = null;
+  var posted = false;
+  var READY = hunt ? "Found it? Tap Take photo." : "Strike a pose — then tap Take photo.";
   var ticking = false;
   var apiAvailable = null;
 
@@ -98,7 +104,11 @@
           emptyEl.classList.add("is-hidden");
         }
         setMode("live");
-        setStatus("Strike a pose — then tap Take photo.");
+        // Keep the good news on screen after a photo is posted.
+        if (!posted) {
+          setStatus(READY);
+        }
+        posted = false;
         return true;
       })
       .catch(function () {
@@ -252,7 +262,7 @@
           id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9),
           url: reader.result,
           name: name,
-          caption: "Photo booth",
+          caption: caption,
           contentType: "image/jpeg",
           mediaType: "image",
           uploadedAt: new Date().toISOString(),
@@ -287,7 +297,10 @@
     var formData = new FormData();
     formData.append("file", file, "booth.jpg");
     formData.append("name", name);
-    formData.append("caption", "Photo booth");
+    formData.append("caption", caption);
+    if (hunt) {
+      formData.append("hunt", hunt.id);
+    }
 
     return fetch("/api/upload", {
       method: "POST",
@@ -309,6 +322,9 @@
     }
 
     var name = (nameInput && nameInput.value.trim()) || "Guest";
+    if (name !== "Guest") {
+      localStorage.setItem(NAME_KEY, name);
+    }
     var file = new File([blob], "booth.jpg", { type: "image/jpeg" });
     if (postBtn) {
       postBtn.disabled = true;
@@ -323,11 +339,15 @@
         return uploadRemote(file, name);
       })
       .then(function (data) {
-        setStatus(data.message || "You're in the gallery.", "success");
+        setStatus(
+          hunt && !data.pending ? "Found! It’s on the hunt board." : data.message || "You're in the gallery.",
+          "success"
+        );
         blob = null;
         if (shot) {
           shot.removeAttribute("src");
         }
+        posted = true;
         startCamera();
       })
       .catch(function (error) {
@@ -358,12 +378,20 @@
         shot.removeAttribute("src");
       }
       setMode("live");
-      setStatus("Strike a pose — then tap Take photo.");
+      setStatus(READY);
     });
   }
 
   if (postBtn) {
     postBtn.addEventListener("click", postShot);
+  }
+
+  if (hunt) {
+    document.getElementById("booth-hunt-text").textContent = hunt.text;
+    document.getElementById("booth-hunt").classList.remove("is-hidden");
+  }
+  if (nameInput) {
+    nameInput.value = localStorage.getItem(NAME_KEY) || "";
   }
 
   window.addEventListener("pagehide", stopStream);

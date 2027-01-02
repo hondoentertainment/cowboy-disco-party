@@ -15,6 +15,7 @@
     "Hang the Cowboy Disco Saloon sign on the door",
     "Copy and send guest invite text (below)",
     "Test gallery upload and photo booth on phone over cellular",
+    "Open the TV wall, and turn off the TV’s own screen saver",
     "Open Ice Breakers full-screen at 7:15",
     "Review party-night run-of-show (/party-night.html)",
   ];

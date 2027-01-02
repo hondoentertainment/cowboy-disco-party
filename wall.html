@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D0D0D">
+  <title>TV Wall | Cowboy Disco Party</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/hunt.css">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+</head>
+<body class="wall-page">
+  <main id="main" class="wall">
+    <section class="wall__stage" id="wall-stage" aria-label="Party photos">
+      <p class="wall__found is-hidden" id="wall-found">Found one!</p>
+      <img class="wall__media is-hidden" id="wall-image" alt="">
+      <video class="wall__media is-hidden" id="wall-video" muted playsinline></video>
+      <p class="wall__empty" id="wall-empty">The first photo lands here.</p>
+      <p class="wall__caption" id="wall-caption"></p>
+    </section>
+    <section class="wall__hunt" aria-label="Photo hunt">
+      <header>
+        <h1>Photo Hunt</h1>
+        <p id="wall-progress"></p>
+      </header>
+      <ul class="wall__board" id="wall-board"></ul>
+      <div class="wall__scan">
+        <img src="assets/qr-hunt.svg" alt="QR code for the photo hunt" width="180" height="180">
+        <p><strong>Scan to play</strong><span id="wall-leader"></span></p>
+      </div>
+      <p class="wall__offline is-hidden" id="wall-offline">Offline. Trying again…</p>
+    </section>
+  </main>
+  <script src="js/hunt-list.js"></script>
+  <script src="js/wall.js"></script>
+</body>
+</html>

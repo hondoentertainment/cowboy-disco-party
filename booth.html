@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/premium.css">
+  <link rel="stylesheet" href="css/hunt.css">
   <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/app-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -70,6 +71,9 @@
 
     <section class="section section--embed">
       <div class="container booth">
+        <p class="booth-hunt is-hidden" id="booth-hunt">
+          Photo hunt: find <strong id="booth-hunt-text"></strong>
+        </p>
         <div class="booth-stage" id="booth-stage">
           <video class="booth-video" id="booth-video" playsinline muted autoplay></video>
           <img class="booth-shot is-hidden" id="booth-shot" alt="Your booth photo">
@@ -91,6 +95,7 @@
 
         <p class="form-note" id="booth-status" role="status" aria-live="polite"></p>
         <p class="booth-links">
+          <a class="btn btn--ghost" href="hunt.html">Photo hunt</a>
           <a class="btn btn--ghost" href="gallery.html">See the gallery</a>
           <a class="btn btn--ghost" href="index.html">Back to the party</a>
         </p>
@@ -122,6 +127,7 @@
   </footer>
 
   <script src="js/nav.js"></script>
+  <script src="js/hunt-list.js"></script>
   <script src="js/booth.js"></script>
   <script src="js/premium.js"></script>
   <script src="js/pwa.js"></script>
